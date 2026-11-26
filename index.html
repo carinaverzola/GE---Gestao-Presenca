@@ -512,6 +512,7 @@
                             <select id="bolsa-status-filtro" onchange="renderizarRelatorioBolsa()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold">
                                 <option value="TODOS">Todos os Beneficiários</option>
                                 <option value="RISCO">Apenas quem perdeu o benefício (<75%)</option>
+                                <option value="TRANSFERIDOS">Apenas transferidos</option>
                             </select>
                         </div>
                     </div>
@@ -1087,7 +1088,6 @@
             carregarAlunosParaChamada();
         }
 
-        // Helper para referenciar coleções por Ano Letivo (2026 usa coleções raiz para manter 100% compatível; demais anos usam subcoleções em anosLetivos/{ano})
         function colRef(nomeColecao, ano = anoLetivoAtual) {
             if (String(ano) === "2026") {
                 return db.collection(nomeColecao);
@@ -2795,6 +2795,10 @@
                 const atendeTurma = (turmaFiltro === 'TODAS' || aluno.turma === turmaFiltro);
                 
                 if (!eBeneficiario || !atendeTurma) return false;
+
+                if (statusFiltro === 'TRANSFERIDOS') {
+                    return aluno.status === 'TRANSFERIDO';
+                }
 
                 const dataMatricula = aluno.dataMatricula || `${anoAtual}-02-02`;
                 const divisorDias = contarDiasLetivosMarcadosNoPeriodo(primeiroDiaMes, ultimoDiaMes, dataMatricula);
