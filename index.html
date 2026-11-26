@@ -51,7 +51,7 @@
     <!-- Header Principal -->
     <header class="bg-brand-900 text-white shadow-md no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
+            <div class="flex flex-wrap justify-between min-h-16 py-2 items-center gap-3">
                 <div class="flex items-center space-x-3">
                     <div class="bg-brand-500 p-2 rounded-lg">
                         <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
@@ -61,7 +61,15 @@
                         <p class="text-xs text-brand-100">EE Professor José Carlos Donadeli Panice</p>
                     </div>
                 </div>
-                <div class="flex items-center space-x-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Seletor de Ano Letivo -->
+                    <div class="bg-brand-800 px-3 py-1.5 rounded-lg border border-brand-700 flex items-center gap-2">
+                        <span class="text-xs text-brand-100 font-semibold"><i class="fa-solid fa-calendar-check mr-1"></i> Ano Letivo:</span>
+                        <select id="seletor-ano-letivo" onchange="trocarAnoLetivo(this.value)" class="bg-brand-900 text-white text-xs font-bold rounded p-1 border border-brand-600 focus:outline-none">
+                            <option value="2026">2026</option>
+                        </select>
+                    </div>
+
                     <!-- Seletor de Perfil Protegido -->
                     <div class="bg-brand-800 px-3 py-1.5 rounded-lg border border-brand-700 flex items-center gap-2">
                         <span class="text-xs text-brand-100 font-semibold"><i class="fa-solid fa-user-shield mr-1"></i> Perfil:</span>
@@ -121,7 +129,7 @@
                 </button>
                 <button onclick="switchTab('config')" id="tab-config" class="nav-btn flex items-center w-full px-4 py-3 text-sm font-medium rounded-lg text-slate-600 hover:bg-slate-50 hover:text-brand-600 transition-colors">
                     <i class="fa-solid fa-calendar-days w-5 mr-3 text-lg"></i>
-                    Calendário Escolar & Letivo
+                    Calendário & Ano Letivo
                 </button>
             </nav>
         </aside>
@@ -132,7 +140,12 @@
             <!-- TAB: DASHBOARD -->
             <section id="section-dashboard" class="tab-content space-y-6">
                 <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                    <h2 class="text-xl font-bold text-slate-800 mb-1">Painel Escolar Resumido</h2>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+                        <h2 class="text-xl font-bold text-slate-800">Painel Escolar Resumido</h2>
+                        <span class="text-xs bg-brand-50 text-brand-700 font-bold px-3 py-1 rounded-full border border-brand-200">
+                            Ano Letivo Ativo: <span id="dash-ano-letivo">2026</span>
+                        </span>
+                    </div>
                     <p class="text-sm text-slate-500">Acompanhamento em tempo real sincronizado (validação diária de busca ativa independente).</p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
@@ -162,7 +175,7 @@
 
                         <div class="bg-rose-50 border border-rose-200 p-4 rounded-xl">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-rose-700 uppercase">Bolsa Família em Risco (&lt;75%)</span>
+                                <span class="text-xs font-semibold text-rose-700 uppercase">Bolsa Família em Risco (<75%)</span>
                                 <i class="fa-solid fa-circle-exclamation text-rose-600"></i>
                             </div>
                             <span id="dash-bolsa-risco" class="text-2xl font-bold text-rose-800 mt-2 block">0</span>
@@ -293,7 +306,7 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                         <div>
                             <h2 class="text-xl font-bold text-slate-800">Controle de Atestados e Justificativas (Secretaria)</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Cadastre os atestados entregues pelos pais. O sistema removerá as faltas médicas da Busca Ativa e listará os atestados no Bolsa Família para sua prestação de contas.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Cadastre, edite ou remova os atestados entregues pelos pais. O sistema removerá as faltas médicas da Busca Ativa e listará os atestados no Bolsa Família.</p>
                         </div>
                         <div id="btn-novo-atestado-container" class="hidden">
                             <button onclick="abrirModalAtestado()" class="bg-teal-600 hover:bg-teal-700 text-white text-sm px-4 py-2 rounded-lg flex items-center space-x-2 font-medium">
@@ -304,7 +317,7 @@
                     </div>
 
                     <div id="aviso-perfil-atestado" class="mb-4 p-3 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold rounded-lg hidden">
-                        <i class="fa-solid fa-lock mr-1"></i> Modo Consulta: Apenas a Secretaria pode cadastrar ou excluir atestados.
+                        <i class="fa-solid fa-lock mr-1"></i> Modo Consulta: Apenas a Secretaria pode cadastrar, editar ou excluir atestados.
                     </div>
 
                     <div class="mb-4 flex gap-3">
@@ -340,7 +353,7 @@
                         <div>
                             <h2 class="text-xl font-bold text-slate-800">Painel de Busca Ativa Escolar</h2>
                             <p class="text-xs text-amber-600 font-semibold mt-1">
-                                <i class="fa-solid fa-triangle-exclamation"></i> O status de contato é diário e validado por data. Contatos anteriores ficam salvos no histórico.
+                                <i class="fa-solid fa-triangle-exclamation"></i> O status de contato é diário e validado por data. Você pode editar ou excluir registros indevidos dentro do modal de contato.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
@@ -390,7 +403,7 @@
                     <div class="flex justify-between items-center mb-6 no-print">
                         <div>
                             <h2 class="text-xl font-bold text-slate-800">Relatórios para Impressão - Busca Ativa</h2>
-                            <p class="text-xs text-slate-500">Emita listagens filtrando por data, turma e Professor Tutor.</p>
+                            <p class="text-xs text-slate-500">Emita listagens filtrando por data, turma e Professor Tutor (inclui status e data de transferência para alunos transferidos).</p>
                         </div>
                         <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm px-4 py-2 rounded-lg flex items-center space-x-2">
                             <i class="fa-solid fa-print"></i>
@@ -408,7 +421,7 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tipo de Relatório</label>
                             <select id="tipo-relatorio-select" onchange="renderizarRelatoriosBusca()" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-semibold text-brand-700">
-                                <option value="faltosos-dia">1. Relatório de Faltosos do Dia (Com Status de Contato)</option>
+                                <option value="faltosos-dia">1. Relatório de Faltosos do Dia (Com Status e Transferidos)</option>
                                 <option value="pendentes-busca">2. Relatório de Pendentes sem Contato</option>
                             </select>
                         </div>
@@ -498,7 +511,7 @@
                             <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Filtrar Situação</label>
                             <select id="bolsa-status-filtro" onchange="renderizarRelatorioBolsa()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-sm font-semibold">
                                 <option value="TODOS">Todos os Beneficiários</option>
-                                <option value="RISCO">Apenas quem perdeu o benefício (&lt;75%)</option>
+                                <option value="RISCO">Apenas quem perdeu o benefício (<75%)</option>
                             </select>
                         </div>
                     </div>
@@ -532,7 +545,7 @@
                     <div class="flex justify-between items-center mb-4">
                         <div>
                             <h2 class="text-xl font-bold text-slate-800">Consulta de Turmas / Salas</h2>
-                            <p class="text-xs text-slate-500">Turmas cadastradas na escola.</p>
+                            <p class="text-xs text-slate-500">Turmas cadastradas no ano letivo selecionado.</p>
                         </div>
                         <div id="btn-nova-turma-container" class="hidden">
                             <button onclick="abrirModalTurma()" class="bg-brand-600 hover:bg-brand-700 text-white text-sm px-4 py-2 rounded-lg flex items-center space-x-2">
@@ -603,12 +616,60 @@
                 </div>
             </section>
 
-            <!-- TAB: CALENDÁRIO / CONFIGURAÇÕES -->
+            <!-- TAB: CALENDÁRIO / CONFIGURAÇÕES / ANO LETIVO -->
             <section id="section-config" class="tab-content hidden space-y-6">
                 <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
                     <div>
-                        <h2 class="text-xl font-bold text-slate-800 mb-1">Calendário Escolar e Marcação de Dias Letivos (L)</h2>
-                        <p class="text-xs text-slate-500">Navegue pelos meses do ano, clique nos dias letivos para marcá-los com <strong>[ L ]</strong> e defina os períodos dos bimestres para a Busca Ativa.</p>
+                        <h2 class="text-xl font-bold text-slate-800 mb-1">Ano Letivo, Migração e Calendário Escolar</h2>
+                        <p class="text-xs text-slate-500">Cadastre novos anos letivos sem apagar os anteriores, migre o cadastro de alunos, turmas e tutores para o novo ano e gerencie os dias letivos <strong>[ L ]</strong>.</p>
+                    </div>
+
+                    <!-- GESTÃO DE ANO LETIVO E MIGRAÇÃO (SECRETARIA) -->
+                    <div id="painel-ano-letivo-secretaria" class="bg-brand-50/70 p-4 rounded-xl border border-brand-200 space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div>
+                                <h3 class="font-bold text-brand-900 text-sm"><i class="fa-solid fa-layer-group mr-1.5"></i> Controle de Ano Letivo e Migração de Cadastro</h3>
+                                <p class="text-xs text-slate-600">Os registros de cada ano ficam separados e preservados. A migração copia <strong>apenas o cadastro de alunos, turmas e tutores</strong> para o novo ano (sem faltas, atestados ou contatos).</p>
+                            </div>
+                            <span class="text-xs font-bold bg-white text-brand-800 px-3 py-1 rounded-full border border-brand-200">
+                                Ano Atual em Tela: <span id="config-ano-atual-badge">2026</span>
+                            </span>
+                        </div>
+
+                        <div id="aviso-perfil-ano-letivo" class="p-3 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold rounded-lg hidden">
+                            <i class="fa-solid fa-lock mr-1"></i> Modo Consulta: Apenas a Secretaria pode criar anos letivos ou migrar cadastros.
+                        </div>
+
+                        <div id="controles-ano-letivo-edicao" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Criar Novo Ano Letivo -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                                <span class="font-bold text-xs text-slate-800 block uppercase">1. Cadastrar Novo Ano Letivo</span>
+                                <div class="flex gap-2">
+                                    <input type="number" id="novo-ano-letivo-input" min="2020" max="2099" placeholder="Ex: 2027" class="w-full border rounded-lg p-2 bg-slate-50 text-sm font-bold">
+                                    <button type="button" onclick="criarNovoAnoLetivo()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2 rounded-lg whitespace-nowrap">
+                                        <i class="fa-solid fa-plus mr-1"></i> Criar Ano
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Migrar Cadastros (Alunos, Turmas e Tutores) -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                                <span class="font-bold text-xs text-slate-800 block uppercase">2. Migrar Alunos, Turmas e Tutores</span>
+                                <div class="grid grid-cols-2 gap-2 text-xs">
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Ano de Origem</label>
+                                        <select id="migrar-ano-origem" class="w-full border rounded-lg p-2 bg-slate-50 font-bold"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-slate-500 uppercase mb-1">Ano de Destino</label>
+                                        <select id="migrar-ano-destino" class="w-full border rounded-lg p-2 bg-slate-50 font-bold"></select>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="migrarCadastroParaNovoAno()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors">
+                                    <i class="fa-solid fa-right-left mr-1"></i> Migrar Alunos, Turmas e Tutores
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Configuração dos Bimestres para Busca Ativa -->
@@ -711,9 +772,11 @@
     <div id="modal-atestado" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
             <div class="flex justify-between items-center mb-4 border-b pb-3">
-                <h3 class="font-bold text-lg text-slate-800">Cadastrar Atestado / Justificativa</h3>
+                <h3 id="modal-atestado-titulo" class="font-bold text-lg text-slate-800">Cadastrar Atestado / Justificativa</h3>
                 <button onclick="fecharModalAtestado()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
+
+            <input type="hidden" id="form-atestado-id">
 
             <div class="space-y-3 text-sm">
                 <div>
@@ -761,15 +824,16 @@
         </div>
     </div>
 
-    <!-- MODAL CONTATO (BUSCA ATIVA) -->
+    <!-- MODAL CONTATO (BUSCA ATIVA - COM EDIÇÃO E EXCLUSÃO) -->
     <div id="modal-contato" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 overflow-hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4 border-b pb-3">
-                <h3 class="font-bold text-lg text-slate-800">Registrar Contato com Família (Busca Ativa)</h3>
+                <h3 id="modal-contato-titulo" class="font-bold text-lg text-slate-800">Registrar Contato com Família (Busca Ativa)</h3>
                 <button onclick="fecharModalContato()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             
             <input type="hidden" id="modal-aluno-id">
+            <input type="hidden" id="modal-contato-edit-index" value="-1">
 
             <div class="space-y-4 text-sm">
                 <div>
@@ -777,20 +841,26 @@
                     <p id="modal-aluno-nome" class="font-bold text-slate-800 text-base"></p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Data do Registro</label>
+                        <input type="date" id="contato-data" class="w-full border rounded-lg p-2 bg-slate-50 text-xs font-semibold">
+                    </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Meio de Contato</label>
-                        <select id="contato-meio" class="w-full border rounded-lg p-2 bg-slate-50">
+                        <select id="contato-meio" class="w-full border rounded-lg p-2 bg-slate-50 text-xs">
                             <option value="Ligação Telefônica">Ligação Telefônica</option>
                             <option value="WhatsApp">Mensagem WhatsApp</option>
                             <option value="Visita Domiciliar">Visita Domiciliar</option>
                             <option value="Reunião Presencial">Reunião na Escola</option>
+                            <option value="Justificativa Responsável">Justificativa do Responsável</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Status da Ação</label>
-                        <select id="contato-status" class="w-full border rounded-lg p-2 bg-slate-50">
+                        <select id="contato-status" class="w-full border rounded-lg p-2 bg-slate-50 text-xs">
                             <option value="Contato Realizado">Contato Realizado</option>
+                            <option value="Justificativa Registrada">Justificativa Registrada</option>
                             <option value="Sem Resposta">Tentativa Sem Resposta</option>
                             <option value="Aluno Retornou">Aluno Retornou à Aula</option>
                             <option value="Encaminhado Conselho Tutelar">Encaminhado ao Conselho</option>
@@ -799,24 +869,29 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pessoa Contatada</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Pessoa Contatada / Responsável</label>
                     <input type="text" id="contato-pessoa" placeholder="Ex: Mãe do aluno (Maria)" class="w-full border rounded-lg p-2 bg-slate-50">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Observações / Motivo da Ausência</label>
-                    <textarea id="contato-obs" rows="3" placeholder="Motivo alegado pela família, compromissos firmados..." class="w-full border rounded-lg p-2 bg-slate-50"></textarea>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Observações / Justificativa / Motivo da Ausência</label>
+                    <textarea id="contato-obs" rows="3" placeholder="Motivo alegado pela família, justificativa, compromissos firmados..." class="w-full border rounded-lg p-2 bg-slate-50"></textarea>
                 </div>
 
                 <div class="pt-2">
-                    <h4 class="font-bold text-xs uppercase text-slate-500 mb-2">Histórico Anterior</h4>
-                    <div id="modal-historico-lista" class="max-h-32 overflow-y-auto space-y-2 text-xs bg-slate-50 p-2 rounded-lg border"></div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-bold text-xs uppercase text-slate-500">Histórico de Registros (Editar ou Excluir)</h4>
+                        <button type="button" id="btn-cancelar-edicao-contato" onclick="limparFormularioContato()" class="hidden text-xs text-brand-600 hover:underline font-semibold">
+                            + Novo Registro
+                        </button>
+                    </div>
+                    <div id="modal-historico-lista" class="max-h-44 overflow-y-auto space-y-2 text-xs bg-slate-50 p-2.5 rounded-lg border"></div>
                 </div>
             </div>
 
             <div class="mt-6 flex justify-end space-x-3">
-                <button onclick="fecharModalContato()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100">Cancelar</button>
-                <button onclick="salvarRegistroContato()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium">Salvar Registro</button>
+                <button onclick="fecharModalContato()" class="px-4 py-2 border rounded-lg text-slate-600 hover:bg-slate-100">Fechar</button>
+                <button id="btn-salvar-registro-contato" onclick="salvarRegistroContato()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg font-medium">Salvar Registro</button>
             </div>
         </div>
     </div>
@@ -928,6 +1003,9 @@
         const db = firebase.firestore();
 
         let perfilAtual = "professor"; // INICIA COMO PROFESSOR
+        let anoLetivoAtual = "2026"; // INICIA EM 2026 (PRESERVANDO DADOS ATUAIS)
+        let anosLetivosCadastrados = ["2026"];
+        let unsubscribersAno = [];
 
         function tentarMudarPerfil(novoPerfil) {
             const seletor = document.getElementById('seletor-perfil');
@@ -964,6 +1042,8 @@
             const btnNovoAtestado = document.getElementById('btn-novo-atestado-container');
             const avisoAtestado = document.getElementById('aviso-perfil-atestado');
             const btnSalvarConfig = document.getElementById('btn-salvar-config-container');
+            const avisoAno = document.getElementById('aviso-perfil-ano-letivo');
+            const controlesAno = document.getElementById('controles-ano-letivo-edicao');
 
             for (let b = 1; b <= 4; b++) {
                 const i = document.getElementById(`config-b${b}-inicio`);
@@ -986,6 +1066,8 @@
                 if (btnNovoAtestado) btnNovoAtestado.classList.add('hidden');
                 if (avisoAtestado) avisoAtestado.classList.remove('hidden');
                 if (btnSalvarConfig) btnSalvarConfig.classList.add('hidden');
+                if (avisoAno) avisoAno.classList.remove('hidden');
+                if (controlesAno) controlesAno.classList.add('hidden');
             } else {
                 if (btnSalvarChamada) btnSalvarChamada.classList.remove('hidden');
                 if (avisoChamada) avisoChamada.classList.add('hidden');
@@ -995,12 +1077,29 @@
                 if (btnNovoAtestado) btnNovoAtestado.classList.remove('hidden');
                 if (avisoAtestado) avisoAtestado.classList.add('hidden');
                 if (btnSalvarConfig) btnSalvarConfig.classList.remove('hidden');
+                if (avisoAno) avisoAno.classList.add('hidden');
+                if (controlesAno) controlesAno.classList.remove('hidden');
             }
             renderizarTabelaAlunos();
             renderizarTurmasBadges();
             renderizarTutoresBadges();
             renderizarTabelaAtestados();
             carregarAlunosParaChamada();
+        }
+
+        // Helper para referenciar coleções por Ano Letivo (2026 usa coleções raiz para manter 100% compatível; demais anos usam subcoleções em anosLetivos/{ano})
+        function colRef(nomeColecao, ano = anoLetivoAtual) {
+            if (String(ano) === "2026") {
+                return db.collection(nomeColecao);
+            }
+            return db.collection("anosLetivos").doc(String(ano)).collection(nomeColecao);
+        }
+
+        function docConfigCalendarioRef(ano = anoLetivoAtual) {
+            if (String(ano) === "2026") {
+                return db.collection("configuracoes").doc("calendario");
+            }
+            return db.collection("anosLetivos").doc(String(ano)).collection("configuracoes").doc("calendario");
         }
 
         let appState = {
@@ -1021,8 +1120,239 @@
             contatosBusca: {}
         };
 
+        function atualizarSelectsAnosLetivos() {
+            const listaOrdenada = Array.from(new Set(["2026", ...anosLetivosCadastrados])).sort();
+            anosLetivosCadastrados = listaOrdenada;
+
+            const selHeader = document.getElementById('seletor-ano-letivo');
+            if (selHeader) {
+                selHeader.innerHTML = listaOrdenada.map(a => `<option value="${a}">${a}</option>`).join('');
+                selHeader.value = anoLetivoAtual;
+            }
+
+            const dashAno = document.getElementById('dash-ano-letivo');
+            if (dashAno) dashAno.innerText = anoLetivoAtual;
+
+            const badgeAno = document.getElementById('config-ano-atual-badge');
+            if (badgeAno) badgeAno.innerText = anoLetivoAtual;
+
+            const selOrigem = document.getElementById('migrar-ano-origem');
+            const selDestino = document.getElementById('migrar-ano-destino');
+            if (selOrigem && selDestino) {
+                const valOrig = selOrigem.value;
+                const valDest = selDestino.value;
+                selOrigem.innerHTML = listaOrdenada.map(a => `<option value="${a}">${a}</option>`).join('');
+                selDestino.innerHTML = listaOrdenada.map(a => `<option value="${a}">${a}</option>`).join('');
+
+                if (valOrig && listaOrdenada.includes(valOrig)) {
+                    selOrigem.value = valOrig;
+                } else {
+                    selOrigem.value = anoLetivoAtual;
+                }
+
+                if (valDest && listaOrdenada.includes(valDest)) {
+                    selDestino.value = valDest;
+                } else {
+                    const proximoAno = String(parseInt(anoLetivoAtual, 10) + 1);
+                    selDestino.value = listaOrdenada.includes(proximoAno) ? proximoAno : listaOrdenada[listaOrdenada.length - 1];
+                }
+            }
+        }
+
+        function escutarListaAnosLetivos() {
+            db.collection("anosLetivos").onSnapshot(snapshot => {
+                const anosDB = ["2026"];
+                snapshot.forEach(doc => {
+                    if (/^\d{4}$/.test(doc.id)) {
+                        anosDB.push(doc.id);
+                    }
+                });
+                anosLetivosCadastrados = Array.from(new Set(anosDB)).sort();
+                atualizarSelectsAnosLetivos();
+            });
+        }
+
+        async function trocarAnoLetivo(novoAno) {
+            if (!novoAno || novoAno === anoLetivoAtual) return;
+            const confirmou = confirm(`Deseja alterar o ano letivo em exibição de ${anoLetivoAtual} para ${novoAno}?`);
+            if (!confirmou) {
+                const selHeader = document.getElementById('seletor-ano-letivo');
+                if (selHeader) selHeader.value = anoLetivoAtual;
+                return;
+            }
+
+            anoLetivoAtual = String(novoAno);
+            atualizarSelectsAnosLetivos();
+            iniciarEscutaTempoReal();
+            showToast(`Ano letivo alterado para ${anoLetivoAtual}.`);
+        }
+
+        async function criarNovoAnoLetivo() {
+            if (perfilAtual !== 'secretaria') {
+                alert('Acesso restrito: Apenas a Secretaria pode cadastrar novo ano letivo.');
+                return;
+            }
+            const inputAno = document.getElementById('novo-ano-letivo-input');
+            const anoStr = (inputAno ? inputAno.value : '').trim();
+            if (!/^\d{4}$/.test(anoStr)) {
+                alert('Informe um ano letivo válido com 4 dígitos (ex: 2027).');
+                return;
+            }
+
+            const confirmou = confirm(`Confirma o cadastro do novo ano letivo ${anoStr}? Os dados dos anos anteriores serão mantidos sem alterações.`);
+            if (!confirmou) return;
+
+            await db.collection("anosLetivos").doc(anoStr).set({
+                ano: anoStr,
+                criadoEm: new Date().toISOString()
+            }, { merge: true });
+
+            if (!anosLetivosCadastrados.includes(anoStr)) {
+                anosLetivosCadastrados.push(anoStr);
+                anosLetivosCadastrados.sort();
+            }
+
+            if (inputAno) inputAno.value = '';
+            atualizarSelectsAnosLetivos();
+            showToast(`Ano letivo ${anoStr} cadastrado com sucesso!`);
+        }
+
+        async function migrarCadastroParaNovoAno() {
+            if (perfilAtual !== 'secretaria') {
+                alert('Acesso restrito: Apenas a Secretaria pode migrar cadastros.');
+                return;
+            }
+            const anoOrigem = document.getElementById('migrar-ano-origem').value;
+            const anoDestino = document.getElementById('migrar-ano-destino').value;
+
+            if (!anoOrigem || !anoDestino) {
+                alert('Selecione o ano de origem e o ano de destino.');
+                return;
+            }
+            if (anoOrigem === anoDestino) {
+                alert('O ano de origem e o ano de destino devem ser diferentes.');
+                return;
+            }
+
+            const confirmou = confirm(`Confirma a migração de ALUNOS, TURMAS e TUTORES de ${anoOrigem} para ${anoDestino}? Faltas, atestados e registros de busca ativa NÃO serão migrados.`);
+            if (!confirmou) return;
+
+            try {
+                await db.collection("anosLetivos").doc(anoDestino).set({
+                    ano: anoDestino,
+                    atualizadoEm: new Date().toISOString()
+                }, { merge: true });
+
+                const [snapTurmas, snapTutores, snapAlunos, snapDestinoAlunos] = await Promise.all([
+                    colRef("turmas", anoOrigem).get(),
+                    colRef("tutores", anoOrigem).get(),
+                    colRef("alunos", anoOrigem).get(),
+                    colRef("alunos", anoDestino).get()
+                ]);
+
+                const alunosDestinoRAs = new Set();
+                snapDestinoAlunos.forEach(doc => {
+                    const d = doc.data();
+                    if (d.ra) alunosDestinoRAs.add(String(d.ra).trim());
+                });
+
+                const [snapDestinoTurmas, snapDestinoTutores] = await Promise.all([
+                    colRef("turmas", anoDestino).get(),
+                    colRef("tutores", anoDestino).get()
+                ]);
+
+                const turmasDestinoNomes = new Set();
+                snapDestinoTurmas.forEach(doc => {
+                    const d = doc.data();
+                    if (d.nome) turmasDestinoNomes.add(String(d.nome).trim().toLowerCase());
+                });
+
+                const tutoresDestinoNomes = new Set();
+                snapDestinoTutores.forEach(doc => {
+                    const d = doc.data();
+                    if (d.nome) tutoresDestinoNomes.add(String(d.nome).trim().toLowerCase());
+                });
+
+                let countTurmas = 0;
+                let countTutores = 0;
+                let countAlunos = 0;
+
+                for (const doc of snapTurmas.docs) {
+                    const dados = doc.data();
+                    const chave = String(dados.nome || '').trim().toLowerCase();
+                    if (chave && !turmasDestinoNomes.has(chave)) {
+                        await colRef("turmas", anoDestino).add({ nome: dados.nome });
+                        turmasDestinoNomes.add(chave);
+                        countTurmas++;
+                    }
+                }
+
+                for (const doc of snapTutores.docs) {
+                    const dados = doc.data();
+                    const chave = String(dados.nome || '').trim().toLowerCase();
+                    if (chave && !tutoresDestinoNomes.has(chave)) {
+                        await colRef("tutores", anoDestino).add({ nome: dados.nome });
+                        tutoresDestinoNomes.add(chave);
+                        countTutores++;
+                    }
+                }
+
+                for (const doc of snapAlunos.docs) {
+                    const dados = doc.data();
+                    const raLimpo = String(dados.ra || '').trim();
+                    if (raLimpo && alunosDestinoRAs.has(raLimpo)) {
+                        continue;
+                    }
+                    const novoAluno = {
+                        numero: dados.numero || 1,
+                        turma: dados.turma || '',
+                        nome: dados.nome || '',
+                        ra: dados.ra || '',
+                        dataMatricula: `${anoDestino}-02-01`,
+                        tutor: dados.tutor || '',
+                        status: dados.status || 'ATIVO',
+                        dataTransferencia: dados.status === 'TRANSFERIDO' ? (dados.dataTransferencia || '') : '',
+                        escolaDestino: dados.status === 'TRANSFERIDO' ? (dados.escolaDestino || '') : '',
+                        responsavel: dados.responsavel || '',
+                        telefone: dados.telefone || '',
+                        bolsaFamilia: dados.bolsaFamilia || 'NÃO',
+                        migradoDe: anoOrigem
+                    };
+                    await colRef("alunos", anoDestino).add(novoAluno);
+                    if (raLimpo) alunosDestinoRAs.add(raLimpo);
+                    countAlunos++;
+                }
+
+                showToast(`Migração concluída (${anoOrigem} → ${anoDestino}): ${countAlunos} aluno(s), ${countTurmas} turma(s) e ${countTutores} tutor(es).`);
+            } catch (err) {
+                console.error("Erro na migração:", err);
+                alert("Ocorreu um erro durante a migração. Verifique sua conexão e tente novamente.");
+            }
+        }
+
         function iniciarEscutaTempoReal() {
-            db.collection("turmas").onSnapshot(snapshot => {
+            unsubscribersAno.forEach(unsub => {
+                if (typeof unsub === 'function') unsub();
+            });
+            unsubscribersAno = [];
+
+            appState.config = {
+                bimestres: { 
+                    1: { inicio: '', fim: '' },
+                    2: { inicio: '', fim: '' },
+                    3: { inicio: '', fim: '' },
+                    4: { inicio: '', fim: '' }
+                },
+                diasLetivos: {}
+            };
+            appState.turmas = [];
+            appState.tutores = [];
+            appState.alunos = [];
+            appState.atestados = [];
+            appState.faltasDetalhadas = {};
+            appState.contatosBusca = {};
+
+            const unsubTurmas = colRef("turmas").onSnapshot(snapshot => {
                 appState.turmas = [];
                 snapshot.forEach(doc => {
                     appState.turmas.push({ id: doc.id, ...doc.data() });
@@ -1033,7 +1363,7 @@
                 atualizarTelaAtual();
             });
 
-            db.collection("tutores").onSnapshot(snapshot => {
+            const unsubTutores = colRef("tutores").onSnapshot(snapshot => {
                 appState.tutores = [];
                 snapshot.forEach(doc => {
                     appState.tutores.push({ id: doc.id, ...doc.data() });
@@ -1044,12 +1374,12 @@
                 atualizarTelaAtual();
             });
 
-            db.collection("alunos").onSnapshot(snapshot => {
+            const unsubAlunos = colRef("alunos").onSnapshot(snapshot => {
                 appState.alunos = [];
                 snapshot.forEach(doc => {
                     const dados = doc.data();
                     if (!dados.dataMatricula) {
-                        dados.dataMatricula = '2026-02-02';
+                        dados.dataMatricula = `${anoLetivoAtual}-02-02`;
                     }
                     appState.alunos.push({ id: doc.id, ...dados });
                 });
@@ -1061,7 +1391,7 @@
                 atualizarTelaAtual();
             });
 
-            db.collection("atestados").onSnapshot(snapshot => {
+            const unsubAtestados = colRef("atestados").onSnapshot(snapshot => {
                 appState.atestados = [];
                 snapshot.forEach(doc => {
                     appState.atestados.push({ id: doc.id, ...doc.data() });
@@ -1069,7 +1399,7 @@
                 atualizarTelaAtual();
             });
 
-            db.collection("faltas").onSnapshot(snapshot => {
+            const unsubFaltas = colRef("faltas").onSnapshot(snapshot => {
                 appState.faltasDetalhadas = {};
                 snapshot.forEach(doc => {
                     appState.faltasDetalhadas[doc.id] = doc.data().bimestres || {};
@@ -1077,7 +1407,7 @@
                 atualizarTelaAtual();
             });
 
-            db.collection("contatosBusca").onSnapshot(snapshot => {
+            const unsubContatos = colRef("contatosBusca").onSnapshot(snapshot => {
                 appState.contatosBusca = {};
                 snapshot.forEach(doc => {
                     appState.contatosBusca[doc.id] = doc.data() || { historico: [] };
@@ -1085,7 +1415,7 @@
                 atualizarTelaAtual();
             });
 
-            db.collection("configuracoes").doc("calendario").onSnapshot(doc => {
+            const unsubCal = docConfigCalendarioRef().onSnapshot(doc => {
                 if (doc.exists) {
                     const data = doc.data();
                     if (data.bimestres) appState.config.bimestres = data.bimestres;
@@ -1095,6 +1425,8 @@
                 aoMudarDataChamada();
                 atualizarTelaAtual();
             });
+
+            unsubscribersAno.push(unsubTurmas, unsubTutores, unsubAlunos, unsubAtestados, unsubFaltas, unsubContatos, unsubCal);
         }
 
         let abaAtual = 'dashboard';
@@ -1136,6 +1468,7 @@
                 renderizarTutoresBadges();
             }
             if (abaAtual === 'config') {
+                atualizarSelectsAnosLetivos();
                 carregarConfiguracoesCalendario();
                 renderizarSeletorMesesCalendario();
             }
@@ -1205,7 +1538,7 @@
             if (!appState.faltasDetalhadas || !appState.faltasDetalhadas[alunoId]) return todasFaltas;
 
             const aluno = appState.alunos.find(a => a.id === alunoId);
-            const dataMatricula = aluno && aluno.dataMatricula ? aluno.dataMatricula : '2026-02-02';
+            const dataMatricula = aluno && aluno.dataMatricula ? aluno.dataMatricula : `${anoLetivoAtual}-02-02`;
 
             const bimestresObj = appState.faltasDetalhadas[alunoId];
             Object.values(bimestresObj).forEach(listaFaltas => {
@@ -1331,7 +1664,7 @@
             atualizarAlunosModalAtestado();
         }
 
-        function atualizarAlunosModalAtestado() {
+        function atualizarAlunosModalAtestado(alunoPreSelecionadoId = null) {
             const selectTurmaModal = document.getElementById('form-atestado-turma-select');
             const selectAlunoModal = document.getElementById('form-atestado-aluno');
             if (!selectTurmaModal || !selectAlunoModal) return;
@@ -1349,6 +1682,10 @@
             selectAlunoModal.innerHTML = alunosTurma.map(a => `
                 <option value="${a.id}">[Nº ${a.numero || '-'}] ${a.nome} (RA: ${a.ra})</option>
             `).join('');
+
+            if (alunoPreSelecionadoId && alunosTurma.some(a => a.id === alunoPreSelecionadoId)) {
+                selectAlunoModal.value = alunoPreSelecionadoId;
+            }
         }
 
         // ==================== CONSULTA DE FALTAS PARA OS PAIS ====================
@@ -1398,12 +1735,12 @@
             const aluno = appState.alunos.find(a => a.id === alunoId);
             if (!aluno) return;
 
-            const anoAtual = new Date().getFullYear();
-            const primeiroDiaMes = `${anoAtual}-${String(mesSel).padStart(2, '0')}-01`;
-            const ultimoDiaMes = new Date(anoAtual, mesSel, 0).toISOString().split('T')[0];
+            const anoRef = parseInt(anoLetivoAtual, 10) || new Date().getFullYear();
+            const primeiroDiaMes = `${anoRef}-${String(mesSel).padStart(2, '0')}-01`;
+            const ultimoDiaMes = new Date(anoRef, mesSel, 0).toISOString().split('T')[0];
             const nomeMes = nomesMeses[mesSel - 1];
 
-            const dataMatricula = aluno.dataMatricula || '2026-02-02';
+            const dataMatricula = aluno.dataMatricula || `${anoRef}-02-02`;
             const totalDiasLetivosMes = contarDiasLetivosMarcadosNoPeriodo(primeiroDiaMes, ultimoDiaMes, dataMatricula);
             const faltasArray = getFaltasAlunoPorIntervalo(aluno.id, primeiroDiaMes, ultimoDiaMes);
             const totalFaltas = faltasArray.length;
@@ -1419,7 +1756,7 @@
                             <p class="text-xs text-slate-500">Turma: <strong>${aluno.turma}</strong> • RA: <strong>${aluno.ra}</strong> • Responsável: <strong>${aluno.responsavel || 'Não informado'}</strong></p>
                         </div>
                         <span class="bg-brand-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg">
-                            Mês de Referência: ${nomeMes} de ${anoAtual}
+                            Mês de Referência: ${nomeMes} de ${anoRef}
                         </span>
                     </div>
 
@@ -1539,8 +1876,9 @@
                 alert('Esta turma já está cadastrada.');
                 return;
             }
+            if (!confirm(`Confirma o cadastro da turma "${nome}" no ano letivo ${anoLetivoAtual}?`)) return;
 
-            await db.collection("turmas").add({ nome });
+            await colRef("turmas").add({ nome });
             fecharModalTurma();
             showToast('Turma cadastrada com sucesso!');
         }
@@ -1548,7 +1886,7 @@
         async function excluirTurma(id) {
             if (perfilAtual === 'professor') return;
             if (confirm('Tem certeza de que deseja excluir esta turma?')) {
-                await db.collection("turmas").doc(id).delete();
+                await colRef("turmas").doc(id).delete();
                 showToast('Turma removida.');
             }
         }
@@ -1574,8 +1912,9 @@
                 alert('Este professor tutor já está cadastrado.');
                 return;
             }
+            if (!confirm(`Confirma o cadastro do professor tutor "${nome}" no ano letivo ${anoLetivoAtual}?`)) return;
 
-            await db.collection("tutores").add({ nome });
+            await colRef("tutores").add({ nome });
             fecharModalTutor();
             showToast('Professor Tutor cadastrado com sucesso!');
         }
@@ -1583,19 +1922,41 @@
         async function excluirTutor(id) {
             if (perfilAtual === 'professor') return;
             if (confirm('Tem certeza de que deseja excluir este tutor?')) {
-                await db.collection("tutores").doc(id).delete();
+                await colRef("tutores").doc(id).delete();
                 showToast('Tutor removido.');
             }
         }
 
-        // ==================== CONTROLE DE ATESTADOS ====================
-        function abrirModalAtestado() {
+        // ==================== CONTROLE DE ATESTADOS (CRIAR, EDITAR E EXCLUIR) ====================
+        function abrirModalAtestado(atestadoId = null) {
             if (perfilAtual === 'professor') return;
             carregarTurmasNoSelectModalAtestado();
             const hoje = new Date().toISOString().split('T')[0];
-            document.getElementById('form-atestado-inicio').value = hoje;
-            document.getElementById('form-atestado-fim').value = hoje;
-            document.getElementById('form-atestado-obs').value = '';
+
+            if (atestadoId) {
+                const at = appState.atestados.find(item => item.id === atestadoId);
+                const aluno = at ? appState.alunos.find(a => a.id === at.alunoId) : null;
+                if (!at) return;
+
+                document.getElementById('modal-atestado-titulo').innerText = 'Editar Atestado / Justificativa';
+                document.getElementById('form-atestado-id').value = at.id;
+                if (aluno && aluno.turma) {
+                    document.getElementById('form-atestado-turma-select').value = aluno.turma;
+                    atualizarAlunosModalAtestado(at.alunoId);
+                }
+                document.getElementById('form-atestado-aluno').value = at.alunoId;
+                document.getElementById('form-atestado-tipo').value = at.tipo;
+                document.getElementById('form-atestado-inicio').value = at.dataInicio;
+                document.getElementById('form-atestado-fim').value = at.dataFim;
+                document.getElementById('form-atestado-obs').value = at.obs || '';
+            } else {
+                document.getElementById('modal-atestado-titulo').innerText = 'Cadastrar Atestado / Justificativa';
+                document.getElementById('form-atestado-id').value = '';
+                document.getElementById('form-atestado-inicio').value = hoje;
+                document.getElementById('form-atestado-fim').value = hoje;
+                document.getElementById('form-atestado-obs').value = '';
+            }
+
             document.getElementById('modal-atestado').classList.remove('hidden');
         }
 
@@ -1605,6 +1966,7 @@
 
         async function salvarAtestado() {
             if (perfilAtual === 'professor') return;
+            const id = document.getElementById('form-atestado-id').value;
             const alunoId = document.getElementById('form-atestado-aluno').value;
             const tipo = document.getElementById('form-atestado-tipo').value;
             const dataInicio = document.getElementById('form-atestado-inicio').value;
@@ -1621,23 +1983,35 @@
                 return;
             }
 
-            await db.collection("atestados").add({
+            const acaoTexto = id ? 'alterar este atestado/justificativa' : 'salvar este novo atestado/justificativa';
+            if (!confirm(`Confirma que deseja ${acaoTexto}?`)) return;
+
+            const dados = {
                 alunoId,
                 tipo,
                 dataInicio,
                 dataFim,
-                obs,
-                cadastradoEm: new Date().toISOString()
-            });
+                obs
+            };
+
+            if (id) {
+                await colRef("atestados").doc(id).update(dados);
+                showToast('Atestado/Justificativa alterado com sucesso!');
+            } else {
+                await colRef("atestados").add({
+                    ...dados,
+                    cadastradoEm: new Date().toISOString()
+                });
+                showToast('Atestado/Justificativa cadastrado com sucesso!');
+            }
 
             fecharModalAtestado();
-            showToast('Atestado/Justificativa cadastrado com sucesso!');
         }
 
         async function excluirAtestado(id) {
             if (perfilAtual === 'professor') return;
-            if (confirm('Deseja realmente remover este atestado cadastrado?')) {
-                await db.collection("atestados").doc(id).delete();
+            if (confirm('Deseja realmente excluir este atestado/justificativa?')) {
+                await colRef("atestados").doc(id).delete();
                 showToast('Atestado removido.');
             }
         }
@@ -1693,7 +2067,8 @@
                             ${at.obs ? at.obs : '<span class="italic text-slate-400">Sem observações</span>'}
                         </td>
                         ${perfilAtual === 'secretaria' ? `
-                            <td class="p-3 text-center">
+                            <td class="p-3 text-center space-x-2">
+                                <button onclick="abrirModalAtestado('${at.id}')" class="text-brand-600 hover:text-brand-800 text-sm" title="Editar Atestado"><i class="fa-solid fa-pen-to-square"></i></button>
                                 <button onclick="excluirAtestado('${at.id}')" class="text-rose-500 hover:text-rose-700 text-sm" title="Excluir Atestado"><i class="fa-solid fa-trash-can"></i></button>
                             </td>
                         ` : ''}
@@ -1716,7 +2091,7 @@
             let contBolsaRisco = 0;
 
             alunosAtivos.forEach(aluno => {
-                const dataMatricula = aluno.dataMatricula || '2026-02-02';
+                const dataMatricula = aluno.dataMatricula || `${anoLetivoAtual}-02-02`;
                 if (dataHojeStr < dataMatricula) return;
 
                 const faltasArray = getFaltasAlunoBimestre(aluno.id, bimestreAtual);
@@ -1725,8 +2100,7 @@
                     const temAtestadoMedico = alunoTemAtestadoMedicoNoPeriodo(aluno.id, dataHojeStr, dataHojeStr);
                     const docContato = appState.contatosBusca[aluno.id] || { historico: [] };
                     const historico = docContato.historico || [];
-                    const ultimoContato = historico.length > 0 ? historico[historico.length - 1] : null;
-                    const contatoRealizadoHoje = ultimoContato && ultimoContato.data === dataHojeStr;
+                    const contatoRealizadoHoje = historico.some(h => h.data === dataHojeStr);
 
                     if (!temAtestadoMedico && !contatoRealizadoHoje) {
                         contBuscaAtiva++;
@@ -1734,15 +2108,14 @@
                 }
             });
 
-            const dataAtualObj = new Date();
-            const anoAtual = dataAtualObj.getFullYear();
-            const mesAtual = dataAtualObj.getMonth() + 1;
+            const anoRef = parseInt(anoLetivoAtual, 10) || new Date().getFullYear();
+            const mesAtual = new Date().getMonth() + 1;
             
-            const primeiroDiaMesAtual = `${anoAtual}-${String(mesAtual).padStart(2, '0')}-01`;
-            const ultimoDiaMesAtual = new Date(anoAtual, mesAtual, 0).toISOString().split('T')[0];
+            const primeiroDiaMesAtual = `${anoRef}-${String(mesAtual).padStart(2, '0')}-01`;
+            const ultimoDiaMesAtual = new Date(anoRef, mesAtual, 0).toISOString().split('T')[0];
 
             bolsaAlunosAtivos.forEach(aluno => {
-                const dataMatricula = aluno.dataMatricula || '2026-02-02';
+                const dataMatricula = aluno.dataMatricula || `${anoRef}-02-02`;
                 const diasMesDash = contarDiasLetivosMarcadosNoPeriodo(primeiroDiaMesAtual, ultimoDiaMesAtual, dataMatricula);
                 if (diasMesDash <= 0) return;
 
@@ -1762,7 +2135,7 @@
 
             const listaBuscaEl = document.getElementById('dash-lista-busca');
             const alunosRisco = alunosAtivos.filter(a => {
-                const dataMatricula = a.dataMatricula || '2026-02-02';
+                const dataMatricula = a.dataMatricula || `${anoRef}-02-02`;
                 if (dataHojeStr < dataMatricula) return false;
 
                 const faltasArray = getFaltasAlunoBimestre(a.id, bimestreAtual);
@@ -1770,14 +2143,13 @@
                 const comAtestado = alunoTemAtestadoMedicoNoPeriodo(a.id, dataHojeStr, dataHojeStr);
                 const docContato = appState.contatosBusca[a.id] || { historico: [] };
                 const historico = docContato.historico || [];
-                const ultimoContato = historico.length > 0 ? historico[historico.length - 1] : null;
-                const contatoRealizadoHoje = ultimoContato && ultimoContato.data === dataHojeStr;
+                const contatoRealizadoHoje = historico.some(h => h.data === dataHojeStr);
 
                 return faltou && !comAtestado && !contatoRealizadoHoje;
             }).slice(0, 4);
 
             if (alunosRisco.length === 0) {
-                listaBuscaEl.innerHTML = '<p class="text-xs text-slate-400">Nenhum aluno ativo pendente de Busca Ativa para o dia de hoje.</p>';
+                listaBuscaEl.innerHTML = '<p class="text-xs text-slate-400">Nenhum aluno ativo pendente de Busca Ativa para o dia selecionado.</p>';
             } else {
                 listaBuscaEl.innerHTML = alunosRisco.map(a => {
                     return `
@@ -1827,7 +2199,7 @@
 
             tabelaCorpo.innerHTML = alunosTurma.map(a => {
                 const eTransferido = a.status === 'TRANSFERIDO';
-                const dataMatricula = a.dataMatricula || '2026-02-02';
+                const dataMatricula = a.dataMatricula || `${anoLetivoAtual}-02-02`;
                 const antesDaMatricula = dataSelecionada && dataSelecionada < dataMatricula;
 
                 const faltasBimestre = getFaltasAlunoBimestre(a.id, bimestreAtual);
@@ -1871,7 +2243,6 @@
             }).join('');
         }
 
-        // FUNÇÃO DE ALTERNAR O ESTADO VISUAL DOS BOTÕES LADO A LADO
         function mudarStatusPresenca(alunoId, estaPresente) {
             const btnP = document.getElementById(`btn-p-${alunoId}`);
             const btnF = document.getElementById(`btn-f-${alunoId}`);
@@ -1886,7 +2257,6 @@
             }
         }
 
-        // SALVAMENTO EM LOTE ÚNICO: GRAVA TODA A TURMA DE UMA SÓ VEZ COM TRANSAÇÃO SEGURA NO FIRESTORE
         async function salvarChamada() {
             if (perfilAtual === 'professor') {
                 alert('Acesso restrito: Professores não podem salvar a chamada diária.');
@@ -1906,6 +2276,9 @@
                 alert('Não há alunos na lista para salvar.');
                 return;
             }
+
+            const dataBR = dataChamada.split('-').reverse().join('/');
+            if (!confirm(`Confirma salvar a chamada da turma ${turmaSelecionada} na data ${dataBR}?`)) return;
 
             try {
                 const statusAlunosTurma = [];
@@ -1927,7 +2300,7 @@
                 for (const item of statusAlunosTurma) {
                     if (item.levouFalta) totalFaltasMarcadas++;
 
-                    const docRef = db.collection("faltas").doc(item.alunoId);
+                    const docRef = colRef("faltas").doc(item.alunoId);
                     
                     let bimestresExistentes = (appState.faltasDetalhadas && appState.faltasDetalhadas[item.alunoId]) ? 
                         JSON.parse(JSON.stringify(appState.faltasDetalhadas[item.alunoId])) : {};
@@ -1966,7 +2339,7 @@
 
             let alunosEmAlerta = appState.alunos.filter(aluno => {
                 if (aluno.status === 'TRANSFERIDO') return false;
-                const dataMatricula = aluno.dataMatricula || '2026-02-02';
+                const dataMatricula = aluno.dataMatricula || `${anoLetivoAtual}-02-02`;
                 if (dataBuscaSelecionada < dataMatricula) return false;
 
                 const faltas = getFaltasAlunoBimestre(aluno.id, bimestreDinamico);
@@ -1987,8 +2360,7 @@
             alunosEmAlerta.forEach(aluno => {
                 const docContato = appState.contatosBusca[aluno.id] || { historico: [] };
                 const historico = docContato.historico || [];
-                const ultimoContato = historico.length > 0 ? historico[historico.length - 1] : null;
-                const contatoRealizadoHoje = ultimoContato && ultimoContato.data === dataBuscaSelecionada;
+                const contatoRealizadoHoje = historico.some(h => h.data === dataBuscaSelecionada);
 
                 if (!contatoRealizadoHoje) {
                     semContatoNaData++;
@@ -2015,15 +2387,13 @@
             tabelaCorpo.innerHTML = alunosEmAlerta.map(aluno => {
                 const docContato = appState.contatosBusca[aluno.id] || { historico: [] };
                 const historico = docContato.historico || [];
-                const ultimoContato = historico.length > 0 ? historico[historico.length - 1] : null;
-
-                const contatoRealizadoHoje = ultimoContato && ultimoContato.data === dataBuscaSelecionada;
+                const registrosDoDia = historico.filter(h => h.data === dataBuscaSelecionada);
+                const contatoRealizadoHoje = registrosDoDia.length > 0;
+                const ultimoRegistroDia = contatoRealizadoHoje ? registrosDoDia[registrosDoDia.length - 1] : null;
                 
                 let statusBadge = '<span class="bg-rose-100 text-rose-800 text-xs px-2.5 py-1 rounded-full font-bold">Contato Pendente (Hoje)</span>';
-                if (contatoRealizadoHoje) {
-                    statusBadge = `<span class="bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-semibold">${ultimoContato.status} (${ultimoContato.data.split('-').reverse().join('/')})</span>`;
-                } else if (ultimoContato) {
-                    statusBadge = `<span class="bg-rose-100 text-rose-800 text-xs px-2.5 py-1 rounded-full font-bold">Contato Pendente (Hoje)</span>`;
+                if (contatoRealizadoHoje && ultimoRegistroDia) {
+                    statusBadge = `<span class="bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-full font-semibold">${ultimoRegistroDia.status} (${ultimoRegistroDia.data.split('-').reverse().join('/')})</span>`;
                 }
 
                 const responsavel = aluno.responsavel || 'Não Informado';
@@ -2034,7 +2404,7 @@
                         <td class="p-3">
                             <span class="font-bold text-slate-800 block">${aluno.nome}</span>
                             <span class="text-xs font-mono text-slate-400">RA: ${aluno.ra}</span>
-                            ${!contatoRealizadoHoje ? '<span class="inline-block mt-1 bg-amber-200 text-amber-900 font-bold text-[10px] px-2 py-0.5 rounded">Faltou hoje sem contato!</span>' : '<span class="inline-block mt-1 bg-emerald-200 text-emerald-900 font-bold text-[10px] px-2 py-0.5 rounded">Contato realizado hoje</span>'}
+                            ${!contatoRealizadoHoje ? '<span class="inline-block mt-1 bg-amber-200 text-amber-900 font-bold text-[10px] px-2 py-0.5 rounded">Faltou hoje sem contato!</span>' : '<span class="inline-block mt-1 bg-emerald-200 text-emerald-900 font-bold text-[10px] px-2 py-0.5 rounded">Registro lançado hoje</span>'}
                         </td>
                         <td class="p-3 text-xs">
                             <span class="font-bold text-slate-700 block">${aluno.turma}</span>
@@ -2052,7 +2422,7 @@
                         <td class="p-3">${statusBadge}</td>
                         <td class="p-3 text-center">
                             <button onclick="abrirModalContato('${aluno.id}')" class="bg-brand-600 hover:bg-brand-700 text-white text-xs px-3 py-1.5 rounded-md font-medium transition-colors">
-                                <i class="fa-solid fa-square-plus mr-1"></i> Contato / Ação
+                                <i class="fa-solid fa-square-plus mr-1"></i> Contato / Justificativa
                             </button>
                         </td>
                     </tr>
@@ -2060,7 +2430,14 @@
             }).join('');
         }
 
-        // ==================== RELATÓRIOS BUSCA ATIVA ====================
+        // ==================== RELATÓRIOS BUSCA ATIVA (INCLUINDO TRANSFERIDOS + DATA) ====================
+        function formatarDataBR(dataIso) {
+            if (!dataIso || typeof dataIso !== 'string') return 'Não informada';
+            const partes = dataIso.split('-');
+            if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
+            return dataIso;
+        }
+
         function renderizarRelatoriosBusca() {
             const tipo = document.getElementById('tipo-relatorio-select').value;
             const dataInput = document.getElementById('relatorio-data-input');
@@ -2076,19 +2453,22 @@
             const tabelaCorpo = document.getElementById('tabela-relatorios-busca');
 
             document.getElementById('print-data-emissao').innerText = new Date().toLocaleDateString('pt-BR');
-            const dataBR = dataRef.split('-').reverse().join('/');
+            const dataBR = formatarDataBR(dataRef);
 
             if (tipo === 'faltosos-dia') {
                 tituloEl.innerText = `Relatório de Alunos Faltosos do Dia (${dataBR})`;
-                thExtra.innerText = "Status / Situação de Contato";
+                thExtra.innerText = "Status / Situação de Contato / Transferência";
 
                 const faltosos = appState.alunos.filter(aluno => {
-                    if (aluno.status === 'TRANSFERIDO') return false;
-                    const dataMatricula = aluno.dataMatricula || '2026-02-02';
-                    if (dataRef < dataMatricula) return false;
-
                     if (turmaFiltro !== 'TODAS' && aluno.turma !== turmaFiltro) return false;
                     if (tutorFiltro !== 'TODOS' && (!aluno.tutor || aluno.tutor.trim() !== tutorFiltro)) return false;
+
+                    if (aluno.status === 'TRANSFERIDO') {
+                        return true;
+                    }
+
+                    const dataMatricula = aluno.dataMatricula || `${anoLetivoAtual}-02-02`;
+                    if (dataRef < dataMatricula) return false;
                     
                     const faltas = getFaltasAlunoBimestre(aluno.id, bimestreDinamico);
                     const faltou = faltas.some(f => f.data === dataRef);
@@ -2098,22 +2478,48 @@
                     return !temAtestado;
                 });
 
-                resumoEl.innerHTML = `Data: ${dataBR} (${bimestreDinamico}º Bim.) | Turma: ${turmaFiltro} | Tutor: ${tutorFiltro} | Total Faltosos: ${faltosos.length}`;
+                resumoEl.innerHTML = `Data: ${dataBR} (${bimestreDinamico}º Bim.) | Turma: ${turmaFiltro} | Tutor: ${tutorFiltro} | Total Listados: ${faltosos.length}`;
 
                 if (faltosos.length === 0) {
-                    tabelaCorpo.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400 text-xs">Nenhum aluno faltoso registrado nesta data para este filtro.</td></tr>';
+                    tabelaCorpo.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400 text-xs">Nenhum aluno faltoso ou transferido encontrado para este filtro.</td></tr>';
                     return;
                 }
 
                 tabelaCorpo.innerHTML = faltosos.map(aluno => {
                     const responsavel = aluno.responsavel || 'Não informado';
+
+                    if (aluno.status === 'TRANSFERIDO') {
+                        const dataTransfFormatada = formatarDataBR(aluno.dataTransferencia);
+                        return `
+                            <tr class="hover:bg-slate-50 bg-slate-100/80">
+                                <td class="p-3 text-center font-bold">${aluno.numero || '-'}</td>
+                                <td class="p-3 font-mono text-xs">${aluno.ra}</td>
+                                <td class="p-3 font-bold text-slate-700">${aluno.nome}</td>
+                                <td class="p-3 text-xs">
+                                    <span class="font-bold">${aluno.turma}</span><br>
+                                    <span class="text-slate-500">Tutor: ${aluno.tutor || 'Não atribuído'}</span>
+                                </td>
+                                <td class="p-3 text-xs">
+                                    <p class="font-semibold">${responsavel}</p>
+                                    <p class="text-slate-500">${aluno.telefone}</p>
+                                </td>
+                                <td class="p-3 text-xs">
+                                    <span class="bg-slate-700 text-white font-bold px-2.5 py-1 rounded text-xs inline-block">
+                                        Transferido • Data da Transferência: ${dataTransfFormatada}
+                                    </span>
+                                    ${aluno.escolaDestino ? `<span class="block text-[11px] text-slate-600 mt-1">Destino: ${aluno.escolaDestino}</span>` : ''}
+                                </td>
+                            </tr>
+                        `;
+                    }
+
                     const docContato = appState.contatosBusca[aluno.id] || { historico: [] };
                     const historico = docContato.historico || [];
-                    const ultimoContato = historico.length > 0 ? historico[historico.length - 1] : null;
-                    const contatoRealizadoNoDia = ultimoContato && ultimoContato.data === dataRef;
+                    const registrosNoDia = historico.filter(h => h.data === dataRef);
+                    const ultimoContato = registrosNoDia.length > 0 ? registrosNoDia[registrosNoDia.length - 1] : null;
 
                     let statusTexto = '<span class="bg-rose-100 text-rose-800 font-bold px-2.5 py-1 rounded text-xs">Pendente de Contato (Hoje)</span>';
-                    if (contatoRealizadoNoDia && ultimoContato) {
+                    if (ultimoContato) {
                         statusTexto = `<span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded text-xs">Contato Realizado (${ultimoContato.status})</span>`;
                     }
 
@@ -2140,12 +2546,15 @@
                 thExtra.innerText = "Status / Ocorrência";
 
                 const pendentes = appState.alunos.filter(aluno => {
-                    if (aluno.status === 'TRANSFERIDO') return false;
-                    const dataMatricula = aluno.dataMatricula || '2026-02-02';
-                    if (dataRef < dataMatricula) return false;
-
                     if (turmaFiltro !== 'TODAS' && aluno.turma !== turmaFiltro) return false;
                     if (tutorFiltro !== 'TODOS' && (!aluno.tutor || aluno.tutor.trim() !== tutorFiltro)) return false;
+
+                    if (aluno.status === 'TRANSFERIDO') {
+                        return true;
+                    }
+
+                    const dataMatricula = aluno.dataMatricula || `${anoLetivoAtual}-02-02`;
+                    if (dataRef < dataMatricula) return false;
                     
                     const faltas = getFaltasAlunoBimestre(aluno.id, bimestreDinamico);
                     const faltouNoDia = faltas.some(f => f.data === dataRef);
@@ -2156,13 +2565,12 @@
 
                     const docContato = appState.contatosBusca[aluno.id] || { historico: [] };
                     const historico = docContato.historico || [];
-                    const ultimoContato = historico.length > 0 ? historico[historico.length - 1] : null;
-                    const contatoRealizadoNoDia = ultimoContato && ultimoContato.data === dataRef;
+                    const contatoRealizadoNoDia = historico.some(h => h.data === dataRef);
 
                     return !contatoRealizadoNoDia;
                 });
 
-                resumoEl.innerHTML = `Data: ${dataBR} (${bimestreDinamico}º Bim.) | Turma: ${turmaFiltro} | Tutor: ${tutorFiltro} | Alunos SEM Contato Hoje: ${pendentes.length}`;
+                resumoEl.innerHTML = `Data: ${dataBR} (${bimestreDinamico}º Bim.) | Turma: ${turmaFiltro} | Tutor: ${tutorFiltro} | Total Listados: ${pendentes.length}`;
 
                 if (pendentes.length === 0) {
                     tabelaCorpo.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-slate-400 text-xs">Parabéns! Todos os faltosos já tiveram contato registrado para hoje.</td></tr>';
@@ -2171,6 +2579,30 @@
 
                 tabelaCorpo.innerHTML = pendentes.map(aluno => {
                     const responsavel = aluno.responsavel || 'Não informado';
+                    if (aluno.status === 'TRANSFERIDO') {
+                        const dataTransfFormatada = formatarDataBR(aluno.dataTransferencia);
+                        return `
+                            <tr class="hover:bg-slate-50 bg-slate-100/80">
+                                <td class="p-3 text-center font-bold">${aluno.numero || '-'}</td>
+                                <td class="p-3 font-mono text-xs">${aluno.ra}</td>
+                                <td class="p-3 font-bold text-slate-700">${aluno.nome}</td>
+                                <td class="p-3 text-xs">
+                                    <span class="font-bold">${aluno.turma}</span><br>
+                                    <span class="text-slate-500">Tutor: ${aluno.tutor || 'Não atribuído'}</span>
+                                </td>
+                                <td class="p-3 text-xs">
+                                    <p class="font-semibold">${responsavel}</p>
+                                    <p class="text-slate-500">${aluno.telefone}</p>
+                                </td>
+                                <td class="p-3 text-xs">
+                                    <span class="bg-slate-700 text-white font-bold px-2.5 py-1 rounded text-xs inline-block">
+                                        Transferido • Data da Transferência: ${dataTransfFormatada}
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                    }
+
                     return `
                         <tr class="hover:bg-slate-50 bg-amber-50/40">
                             <td class="p-3 text-center font-bold">${aluno.numero || '-'}</td>
@@ -2193,35 +2625,109 @@
             }
         }
 
+        // ==================== MODAL CONTATO BUSCA ATIVA (COM EDIÇÃO E EXCLUSÃO) ====================
         function abrirModalContato(alunoId) {
             const aluno = appState.alunos.find(a => a.id === alunoId);
             if (!aluno) return;
 
             document.getElementById('modal-aluno-id').value = aluno.id;
             document.getElementById('modal-aluno-nome').innerText = `[Nº ${aluno.numero || '-'}] ${aluno.nome} (RA: ${aluno.ra})`;
-            document.getElementById('contato-pessoa').value = aluno.responsavel || '';
-            document.getElementById('contato-obs').value = '';
+            limparFormularioContato(aluno);
+            renderizarHistoricoContatoModal(aluno.id);
 
+            document.getElementById('modal-contato').classList.remove('hidden');
+        }
+
+        function limparFormularioContato(alunoObj = null) {
+            const alunoId = document.getElementById('modal-aluno-id').value;
+            const aluno = alunoObj || appState.alunos.find(a => a.id === alunoId);
+            const dataFiltroInput = document.getElementById('filtro-busca-data');
+            const dataPadrao = (dataFiltroInput && dataFiltroInput.value) ? dataFiltroInput.value : new Date().toISOString().split('T')[0];
+
+            document.getElementById('modal-contato-edit-index').value = "-1";
+            document.getElementById('modal-contato-titulo').innerText = 'Registrar Contato / Justificativa (Busca Ativa)';
+            document.getElementById('btn-salvar-registro-contato').innerText = 'Salvar Registro';
+            document.getElementById('btn-cancelar-edicao-contato').classList.add('hidden');
+
+            document.getElementById('contato-data').value = dataPadrao;
+            document.getElementById('contato-meio').value = 'Ligação Telefônica';
+            document.getElementById('contato-status').value = 'Contato Realizado';
+            document.getElementById('contato-pessoa').value = aluno ? (aluno.responsavel || '') : '';
+            document.getElementById('contato-obs').value = '';
+        }
+
+        function prepararEdicaoRegistroContato(index) {
+            const alunoId = document.getElementById('modal-aluno-id').value;
+            const docContato = appState.contatosBusca[alunoId] || { historico: [] };
+            const historico = docContato.historico || [];
+            const item = historico[index];
+            if (!item) return;
+
+            document.getElementById('modal-contato-edit-index').value = String(index);
+            document.getElementById('modal-contato-titulo').innerText = 'Editar Registro de Contato / Justificativa';
+            document.getElementById('btn-salvar-registro-contato').innerText = 'Salvar Alteração';
+            document.getElementById('btn-cancelar-edicao-contato').classList.remove('hidden');
+
+            document.getElementById('contato-data').value = item.data || new Date().toISOString().split('T')[0];
+            document.getElementById('contato-meio').value = item.meio || 'Ligação Telefônica';
+            document.getElementById('contato-status').value = item.status || 'Contato Realizado';
+            document.getElementById('contato-pessoa').value = item.pessoa || '';
+            document.getElementById('contato-obs').value = item.obs || '';
+        }
+
+        async function excluirRegistroContato(index) {
+            const alunoId = document.getElementById('modal-aluno-id').value;
+            if (!alunoId) return;
+
+            if (!confirm('Confirma a exclusão deste registro/justificativa? Ao excluir, o status do aluno voltará ao estado anterior.')) return;
+
+            const docRef = colRef("contatosBusca").doc(alunoId);
+            await db.runTransaction(async (transaction) => {
+                const docSnap = await transaction.get(docRef);
+                let historicoAtual = docSnap.exists ? (docSnap.data().historico || []) : [];
+                if (index >= 0 && index < historicoAtual.length) {
+                    historicoAtual.splice(index, 1);
+                }
+                transaction.set(docRef, { historico: historicoAtual }, { merge: true });
+            });
+
+            limparFormularioContato();
+            renderizarHistoricoContatoModal(alunoId);
+            showToast('Registro excluído. Status anterior restaurado.');
+        }
+
+        function renderizarHistoricoContatoModal(alunoId) {
             const docContato = appState.contatosBusca[alunoId] || { historico: [] };
             const historico = docContato.historico || [];
             const histEl = document.getElementById('modal-historico-lista');
 
             if (historico.length === 0) {
-                histEl.innerHTML = '<p class="text-slate-400 text-center py-2">Nenhum registro anterior cadastrado.</p>';
-            } else {
-                histEl.innerHTML = historico.slice().reverse().map(h => `
-                    <div class="border-b pb-1.5">
-                        <div class="flex justify-between font-semibold text-slate-700">
-                            <span>${h.meio} (${h.pessoa})</span>
-                            <span class="text-slate-400">${h.data.split('-').reverse().join('/')}</span>
-                        </div>
-                        <p class="text-slate-600">${h.obs}</p>
-                        <span class="text-brand-600 font-semibold text-[10px] uppercase">${h.status}</span>
-                    </div>
-                `).join('');
+                histEl.innerHTML = '<p class="text-slate-400 text-center py-2">Nenhum registro cadastrado para este aluno.</p>';
+                return;
             }
 
-            document.getElementById('modal-contato').classList.remove('hidden');
+            histEl.innerHTML = historico.map((h, idx) => ({ item: h, index: idx }))
+                .reverse()
+                .map(({ item: h, index: idx }) => `
+                    <div class="border-b pb-2 mb-2 last:border-b-0 last:mb-0 bg-white p-2 rounded border border-slate-200/70">
+                        <div class="flex justify-between items-start gap-2 font-semibold text-slate-700">
+                            <div>
+                                <span>${h.meio || 'Contato'} (${h.pessoa || 'Responsável'})</span>
+                                <span class="text-slate-400 ml-1">• ${formatarDataBR(h.data)}</span>
+                            </div>
+                            <div class="flex items-center gap-2 flex-shrink-0">
+                                <button type="button" onclick="prepararEdicaoRegistroContato(${idx})" class="text-brand-600 hover:text-brand-800 text-xs" title="Editar Registro">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button type="button" onclick="excluirRegistroContato(${idx})" class="text-rose-600 hover:text-rose-800 text-xs" title="Excluir Registro">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 mt-1">${h.obs || '<span class="italic text-slate-400">Sem observações</span>'}</p>
+                        <span class="text-brand-700 bg-brand-50 px-2 py-0.5 rounded font-semibold text-[10px] uppercase inline-block mt-1">${h.status}</span>
+                    </div>
+                `).join('');
         }
 
         function fecharModalContato() {
@@ -2230,24 +2736,38 @@
 
         async function salvarRegistroContato() {
             const alunoId = document.getElementById('modal-aluno-id').value;
+            const editIndex = parseInt(document.getElementById('modal-contato-edit-index').value, 10);
+            const dataRegistro = document.getElementById('contato-data').value || new Date().toISOString().split('T')[0];
             const meio = document.getElementById('contato-meio').value;
             const status = document.getElementById('contato-status').value;
-            const pessoa = document.getElementById('contato-pessoa').value;
-            const obs = document.getElementById('contato-obs').value;
-            const dataHoje = document.getElementById('filtro-busca-data').value || new Date().toISOString().split('T')[0];
+            const pessoa = document.getElementById('contato-pessoa').value.trim();
+            const obs = document.getElementById('contato-obs').value.trim();
 
-            const docRef = db.collection("contatosBusca").doc(alunoId);
+            if (!alunoId) return;
+
+            const msgConfirmacao = editIndex >= 0
+                ? 'Confirma a alteração deste registro de contato/justificativa?'
+                : 'Confirma salvar este registro de contato/justificativa?';
+            if (!confirm(msgConfirmacao)) return;
+
+            const novoRegistro = { data: dataRegistro, meio, status, pessoa, obs };
+            const docRef = colRef("contatosBusca").doc(alunoId);
             
             await db.runTransaction(async (transaction) => {
                 const docSnap = await transaction.get(docRef);
                 let historicoAtual = docSnap.exists ? (docSnap.data().historico || []) : [];
                 
-                historicoAtual.push({ data: dataHoje, meio, status, pessoa, obs });
+                if (editIndex >= 0 && editIndex < historicoAtual.length) {
+                    historicoAtual[editIndex] = novoRegistro;
+                } else {
+                    historicoAtual.push(novoRegistro);
+                }
                 transaction.set(docRef, { historico: historicoAtual }, { merge: true });
             });
 
-            fecharModalContato();
-            showToast('Registro de Busca Ativa gravado!');
+            limparFormularioContato();
+            renderizarHistoricoContatoModal(alunoId);
+            showToast(editIndex >= 0 ? 'Registro alterado com sucesso!' : 'Registro de Busca Ativa gravado!');
         }
 
         // ==================== RELATÓRIO MENSAL BOLSA FAMÍLIA ====================
@@ -2256,7 +2776,7 @@
             const turmaFiltro = document.getElementById('bolsa-turma-select').value;
             const statusFiltro = document.getElementById('bolsa-status-filtro').value;
             
-            const anoAtual = new Date().getFullYear();
+            const anoAtual = parseInt(anoLetivoAtual, 10) || new Date().getFullYear();
             
             const primeiroDiaMes = new Date(anoAtual, mesSelecionado - 1, 1).toISOString().split('T')[0];
             const ultimoDiaMes = new Date(anoAtual, mesSelecionado, 0).toISOString().split('T')[0];
@@ -2276,7 +2796,7 @@
                 
                 if (!eBeneficiario || !atendeTurma) return false;
 
-                const dataMatricula = aluno.dataMatricula || '2026-02-02';
+                const dataMatricula = aluno.dataMatricula || `${anoAtual}-02-02`;
                 const divisorDias = contarDiasLetivosMarcadosNoPeriodo(primeiroDiaMes, ultimoDiaMes, dataMatricula);
                 if (divisorDias <= 0 && aluno.status !== 'TRANSFERIDO') return false;
 
@@ -2300,7 +2820,7 @@
             }
 
             tabelaCorpo.innerHTML = beneficiarios.map(aluno => {
-                const dataMatricula = aluno.dataMatricula || '2026-02-02';
+                const dataMatricula = aluno.dataMatricula || `${anoAtual}-02-02`;
                 const dataMatriculaBR = dataMatricula.split('-').reverse().join('/');
                 const divisorDiasAluno = contarDiasLetivosMarcadosNoPeriodo(primeiroDiaMes, ultimoDiaMes, dataMatricula);
 
@@ -2352,7 +2872,7 @@
                                     </span>` :
                                     (perdeuBeneficio ? 
                                         `<span class="bg-rose-600 text-white font-bold text-xs px-2.5 py-1 rounded-full shadow-sm inline-block">
-                                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> EM RISCO (&lt;75%)
+                                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> EM RISCO (<75%)
                                         </span>` : 
                                         `<span class="bg-emerald-100 text-emerald-800 font-semibold text-xs px-2.5 py-1 rounded-full inline-block">
                                             <i class="fa-solid fa-circle-check mr-1"></i> REGULAR (≥75%)
@@ -2407,7 +2927,7 @@
 
             tabelaCorpo.innerHTML = alunosFiltrados.map(aluno => {
                 const eTransferido = aluno.status === 'TRANSFERIDO';
-                const dataMatricula = aluno.dataMatricula || '2026-02-02';
+                const dataMatricula = aluno.dataMatricula || `${anoLetivoAtual}-02-02`;
                 const dataMatriculaBR = dataMatricula.includes('-') ? dataMatricula.split('-').reverse().join('/') : dataMatricula;
 
                 return `
@@ -2457,7 +2977,7 @@
 
         function abrirModalAluno() {
             if (perfilAtual === 'professor') return;
-            const dataInicioAno = '2026-02-02';
+            const dataInicioAno = `${anoLetivoAtual}-02-02`;
 
             document.getElementById('form-aluno-id').value = '';
             document.getElementById('form-aluno-numero').value = '';
@@ -2487,7 +3007,7 @@
             document.getElementById('form-aluno-nome').value = aluno.nome;
             document.getElementById('form-aluno-ra').value = aluno.ra;
             document.getElementById('form-aluno-turma').value = aluno.turma;
-            document.getElementById('form-aluno-data-matricula').value = aluno.dataMatricula || '2026-02-02';
+            document.getElementById('form-aluno-data-matricula').value = aluno.dataMatricula || `${anoLetivoAtual}-02-02`;
             document.getElementById('form-aluno-tutor').value = aluno.tutor || '';
             document.getElementById('form-aluno-status').value = aluno.status || 'ATIVO';
             document.getElementById('form-aluno-data-transf').value = aluno.dataTransferencia || '';
@@ -2512,7 +3032,7 @@
             const turma = document.getElementById('form-aluno-turma').value;
             const nome = document.getElementById('form-aluno-nome').value.trim();
             const ra = document.getElementById('form-aluno-ra').value.trim();
-            const dataMatricula = document.getElementById('form-aluno-data-matricula').value || '2026-02-02';
+            const dataMatricula = document.getElementById('form-aluno-data-matricula').value || `${anoLetivoAtual}-02-02`;
             const tutor = document.getElementById('form-aluno-tutor').value;
             const status = document.getElementById('form-aluno-status').value;
             const dataTransferencia = document.getElementById('form-aluno-data-transf').value;
@@ -2525,6 +3045,9 @@
                 alert('Preencha os campos obrigatórios: Nome, RA, Turma e Data de Matrícula.');
                 return;
             }
+
+            const acao = id ? 'alterar os dados deste aluno' : 'cadastrar este novo aluno';
+            if (!confirm(`Confirma que deseja ${acao}?`)) return;
 
             const alunoDados = { 
                 numero,
@@ -2542,9 +3065,9 @@
             };
 
             if (id) {
-                await db.collection("alunos").doc(id).update(alunoDados);
+                await colRef("alunos").doc(id).update(alunoDados);
             } else {
-                await db.collection("alunos").add(alunoDados);
+                await colRef("alunos").add(alunoDados);
             }
 
             fecharModalAluno();
@@ -2553,8 +3076,8 @@
 
         async function excluirAluno(id) {
             if (perfilAtual === 'professor') return;
-            if (confirm('Tem certeza de que deseja excluir este aluno do servidor?')) {
-                await db.collection("alunos").doc(id).delete();
+            if (confirm('Tem certeza de que deseja excluir este aluno do ano letivo atual?')) {
+                await colRef("alunos").doc(id).delete();
                 showToast('Aluno removido.');
             }
         }
@@ -2600,7 +3123,7 @@
             const painel = document.getElementById('painel-mes-ativo');
             if (!painel) return;
 
-            const ano = new Date().getFullYear();
+            const ano = parseInt(anoLetivoAtual, 10) || new Date().getFullYear();
             const mesIdx = mesSelecionadoCalendario - 1;
             const nomeMes = nomesMeses[mesIdx];
 
@@ -2666,6 +3189,8 @@
                 return;
             }
 
+            if (!confirm(`Confirma salvar os períodos dos bimestres e dias letivos [L] do ano letivo ${anoLetivoAtual}?`)) return;
+
             const bimestres = {};
             for (let b = 1; b <= 4; b++) {
                 bimestres[b] = {
@@ -2676,7 +3201,7 @@
 
             appState.config.bimestres = bimestres;
 
-            await db.collection("configuracoes").doc("calendario").set({
+            await docConfigCalendarioRef().set({
                 bimestres: appState.config.bimestres,
                 diasLetivos: appState.config.diasLetivos
             }, { merge: true });
@@ -2713,7 +3238,9 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             definirDataHoje();
+            atualizarSelectsAnosLetivos();
             aplicarPermissoesPerfil();
+            escutarListaAnosLetivos();
             iniciarEscutaTempoReal();
         });
     </script>
